@@ -10,7 +10,8 @@ let package = Package(
         .executable(name: "tinyasr-benchmark", targets: ["TinyASRBenchmark"]),
     ],
     targets: [
-        .binaryTarget(name: "CTinyASR", path: "Vendor/CTinyASR.xcframework"),
+        .binaryTarget(name: "CTinyASRBinary", path: "Vendor/CTinyASR.xcframework"),
+        .target(name: "CTinyASR", dependencies: ["CTinyASRBinary"], path: "Sources/CTinyASR"),
         .target(name: "TinyASR", dependencies: ["CTinyASR"], linkerSettings: [
             .linkedFramework("Security"), .linkedLibrary("iconv"),
         ]),
